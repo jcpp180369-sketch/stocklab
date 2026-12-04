@@ -1,0 +1,15 @@
+sku,nombre,categoria,stock_actual,demanda_diaria,desv_demanda,lead_time_dias,costo_unitario,unidad_empaque
+RES-220,Resistencia 220 ohm 1/4W,Resistencias,450,60,15,7,0.05,100
+RES-10K,Resistencia 10k ohm 1/4W,Resistencias,1200,45,10,7,0.05,100
+CAP-100U,Condensador electrolitico 100uF 25V,Condensadores,130,12,4,10,0.25,50
+CAP-104,Condensador ceramico 100nF,Condensadores,600,30,8,10,0.08,100
+DIO-1N4007,Diodo rectificador 1N4007,Diodos,40,8,3,14,0.12,50
+DIO-ZEN5V1,Diodo zener 5.1V,Diodos,150,5,2,14,0.15,50
+LED-R5,LED rojo 5mm,LEDs,500,40,12,5,0.10,100
+LED-RGB,LED RGB 5mm catodo comun,LEDs,25,6,2,12,0.45,25
+IND-10U,Bobina 10uH,Bobinas,68,3,1,21,0.60,10
+TRA-2N2222,Transistor NPN 2N2222,Transistores,180,15,5,10,0.20,50
+TRA-IRF540,MOSFET IRF540N,Transistores,12,2,1,15,1.80,5
+CI-NE555,Circuito integrado NE555,Circuitos integrados,70,6,2,15,0.55,25
+CI-LM7805,Regulador LM7805,Circuitos integrados,0,4,1.5,15,0.70,25
+CI-ATMEGA,Microcontrolador ATmega328P,Circuitos integrados,50,1.5,0.8,30,3.50,10
