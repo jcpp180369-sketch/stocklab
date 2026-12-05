@@ -4,3 +4,8 @@ dist
 *.log
 
 .vercel
+
+# Credenciales locales
+.env
+.env.*
+!.env.example

@@ -14,11 +14,33 @@ Todo se calcula en el navegador. No hay backend ni claves de API.
 
 - Node.js 18 o superior (con npm)
 
+## Acceso con usuario y contraseña
+
+Para entrar a StockLab hay que iniciar sesión en `/login.html`. La comprobación se hace **en el servidor**, nunca en el navegador:
+
+- **En Vercel**, `middleware.js` se ejecuta antes de entregar cualquier archivo. Sin una sesión válida, redirige al login, y el CSV de ejemplo responde 401.
+- **En `npm run dev`**, un plugin de Vite aplica la misma lógica (`server/auth.js`).
+- **La sesión** es una cookie `HttpOnly`, `Secure` y `SameSite=Lax`, firmada con HMAC-SHA256, que dura 8 horas. Si cambias la contraseña, todas las sesiones abiertas se cierran.
+- **Cerrar sesión**: el botón de la cabecera de la app.
+
+Las credenciales **no están en el código** ni en Git. Se leen de estas variables de entorno:
+
+| Variable | Contenido |
+|---|---|
+| `STOCKLAB_USER` | usuario |
+| `STOCKLAB_PASSWORD` | contraseña |
+| `STOCKLAB_SESSION_SECRET` | texto aleatorio largo para firmar la sesión |
+
+- **En local**: copia `.env.example` como `.env.local` y rellena los valores. Git ignora ese archivo.
+- **En Vercel**: ve a *Settings → Environment Variables* o usa `vercel env add STOCKLAB_USER production` (y lo mismo con las otras dos variables). Luego vuelve a desplegar.
+- **Si falta alguna variable**, el acceso queda cerrado: nadie puede entrar.
+
 ## Ejecutar en local
 
 ```bash
+cp .env.example .env.local   # y rellena usuario, contraseña y secreto
 npm install      # instala las dependencias
-npm run dev      # abre http://localhost:5173
+npm run dev      # abre http://localhost:5173 (pide iniciar sesión)
 npm test         # ejecuta las pruebas con Vitest
 npm run build    # genera la versión de producción en dist/
 ```
@@ -96,6 +118,9 @@ data/inventario_ejemplo.csv      datos de ejemplo (usados por las pruebas)
 public/inventario_ejemplo.csv    datos de ejemplo (servidos por la app)
 src/lib/reposicion.js            lógica pura: lectura de CSV, validación, cálculos, presupuesto y CSV de la orden
 src/lib/descarga.js              descarga del archivo en el navegador
+src/login.jsx, login.html        pantalla de inicio de sesión
+server/auth.js                   control de acceso (sesión firmada), con pruebas en server/auth.test.js
+middleware.js                    middleware de Vercel que exige sesión
 src/lib/reposicion.test.js       pruebas con Vitest
 src/lib/formato.js               formato de soles y números (es-PE)
 src/components/                  tabla editable, resultados y filas rechazadas
@@ -120,4 +145,6 @@ vercel          # despliegue de prueba
 vercel --prod   # despliegue a producción
 ```
 
-No se necesitan variables de entorno.
+Antes del primer despliegue, define en Vercel las tres variables de entorno de la sección [Acceso](#acceso-con-usuario-y-contraseña). Sin ellas, nadie podrá entrar.
+
+Si el proyecto está conectado a GitHub, cada `git push` a `main` despliega solo en producción.

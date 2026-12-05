@@ -124,3 +124,20 @@ button.primario:disabled { filter: grayscale(0.6); }
 .fila-pendiente td { color: #6b7380; }
 .fila-pendiente td .etiqueta.critico, .fila-pendiente td .etiqueta.reordenar { opacity: 0.75; }
 .tabla tfoot .pie-pendiente td { font-weight: normal; color: var(--suave); border-top: none; }
+
+/* --- Inicio de sesión --- */
+.login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.login-tarjeta {
+  width: 100%; max-width: 360px; background: var(--panel); border: 1px solid var(--borde);
+  border-radius: 12px; padding: 28px 26px; display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 0 8px 30px rgba(20, 30, 50, 0.08);
+}
+.login-tarjeta h1 { margin: 0; font-size: 1.7rem; letter-spacing: -0.02em; }
+.login-sub { margin: -8px 0 6px; color: var(--suave); font-size: 0.9rem; }
+.login-tarjeta label { display: flex; flex-direction: column; gap: 5px; font-size: 0.85rem; color: var(--suave); }
+.login-tarjeta input { font: inherit; color: var(--texto); padding: 9px 10px; border: 1px solid var(--borde); border-radius: 6px; }
+.login-tarjeta input:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.15); }
+.login-tarjeta .aviso { margin: 0; }
+.login-tarjeta button { padding: 10px; }
+
+.cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }

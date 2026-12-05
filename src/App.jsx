@@ -98,6 +98,14 @@ export default function App() {
     setAviso(res.error ? { tipo: 'error', texto: res.error } : null);
   }
 
+  async function cerrarSesion() {
+    try {
+      await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
+    } finally {
+      window.location.replace('/login.html');
+    }
+  }
+
   function exportarOrden() {
     if (!simulacion || desactualizada) return;
     descargarTexto(generarCSVOrden(simulacion.resultados), nombreArchivoOrden());
@@ -114,8 +122,11 @@ export default function App() {
   return (
     <div className="app">
       <header className="cabecera">
-        <h1>StockLab</h1>
-        <p>Simulador de reposición de inventario · componentes electrónicos</p>
+        <div>
+          <h1>StockLab</h1>
+          <p>Simulador de reposición de inventario · componentes electrónicos</p>
+        </div>
+        <button type="button" className="secundario" onClick={cerrarSesion}>Cerrar sesión</button>
       </header>
 
       <section className="panel">
